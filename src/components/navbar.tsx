@@ -33,6 +33,18 @@ const navItems = [
       { href: "/stats/calculator", label: "Stats Calculator" },
     ],
   },
+  {
+    label: "AI",
+    links: [
+      { href: "/ai/advice", label: "Ask AI for Advice" },
+    ],
+  },
+  {
+    label: "Pricing",
+    links: [
+      { href: "/pricing", label: "Find Out Options" },
+    ],
+  },
 ];
 
 function NavDropdown({ label, links }: { label: string; links: { href: string; label: string }[] }) {
@@ -61,12 +73,12 @@ function NavDropdown({ label, links }: { label: string; links: { href: string; l
       </button>
 
       {open && (
-        <div className="absolute left-0 top-full z-50 min-w-40 rounded-lg border border-border bg-popover py-1 shadow-sm">
+        <div className="absolute left-0 top-full z-50 flex min-w-max flex-row border border-zinc-700 bg-zinc-900 shadow-lg">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="block px-4 py-2 text-sm text-popover-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+              className="px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white whitespace-nowrap"
             >
               {link.label}
             </Link>
@@ -80,21 +92,18 @@ function NavDropdown({ label, links }: { label: string; links: { href: string; l
 export function Navbar() {
   return (
     <nav className="border-b border-[#3b2570] bg-[#4c328a]">
-      <div className="mx-auto flex h-14 max-w-5xl items-center px-4">
-        <Link href="/" className="text-sm font-bold tracking-tight text-white">
+      <div className="mx-auto flex h-14 max-w-6xl items-center px-6">
+        <Link href="/" className="text-xl font-extrabold tracking-tight text-white mr-8">
           Collegance
         </Link>
-        <div className="flex flex-1 items-center gap-px pl-4">
-          {navItems.map((item, i) => (
-            <div key={item.label} className="flex items-center">
-              {i > 0 && <span className="mx-1 h-4 w-px bg-white/25" />}
-              <NavDropdown label={item.label} links={item.links} />
-            </div>
+        <div className="flex flex-1 items-center gap-2">
+          {navItems.map((item) => (
+            <NavDropdown key={item.label} label={item.label} links={item.links} />
           ))}
         </div>
         <Link
           href="/login"
-          className="text-sm text-white/70 transition-colors hover:text-white"
+          className="rounded-md bg-black px-4 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-80"
         >
           Log in
         </Link>
