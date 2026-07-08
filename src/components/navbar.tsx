@@ -59,6 +59,7 @@ function NavDropdown({ label, links }: { label: string; links: { href: string; l
       <button
         className="flex items-center gap-1.5 px-4 py-1.5 text-sm font-medium text-white/80 transition-colors hover:text-white"
         aria-expanded={open}
+        suppressHydrationWarning
       >
         {label}
         <svg
