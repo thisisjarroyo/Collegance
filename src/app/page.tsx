@@ -30,27 +30,16 @@ function AnimatedQuestionMark() {
 function CollegeMatchupPreview() {
   return (
     <div className="flex items-end justify-center gap-12 h-64">
-      {/* Stanford — slightly smaller, no winner */}
       <div className="flex flex-col items-center gap-3">
         <div className="h-28 w-28 rounded-full overflow-hidden border-2 border-border shadow-md">
-          <img
-            src="https://www.google.com/s2/favicons?domain=stanford.edu&sz=128"
-            alt="Stanford"
-            className="h-full w-full object-cover"
-          />
+          <img src="https://www.google.com/s2/favicons?domain=stanford.edu&sz=128" alt="Stanford" className="h-full w-full object-cover" />
         </div>
         <span className="text-sm text-muted-foreground font-medium">Stanford</span>
       </div>
-
-      {/* Harvard — larger, green winner badge */}
       <div className="flex flex-col items-center gap-3">
         <div className="relative">
           <div className="h-40 w-40 rounded-full overflow-hidden border-2 border-green-400 shadow-xl">
-            <img
-              src="https://www.google.com/s2/favicons?domain=harvard.edu&sz=128"
-              alt="Harvard"
-              className="h-full w-full object-cover"
-            />
+            <img src="https://www.google.com/s2/favicons?domain=harvard.edu&sz=128" alt="Harvard" className="h-full w-full object-cover" />
           </div>
           <div className="absolute -top-1 -right-1 h-10 w-10 rounded-full bg-green-400 flex items-center justify-center shadow-md">
             <svg width="18" height="18" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -60,6 +49,87 @@ function CollegeMatchupPreview() {
         </div>
         <span className="text-sm font-semibold">Harvard</span>
       </div>
+    </div>
+  );
+}
+
+function StatsCalculatorPreview() {
+  return (
+    <div className="w-full max-w-sm rounded-xl border border-border bg-card p-6 flex flex-col gap-5 shadow-sm">
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">GPA</span>
+        <div className="flex items-center gap-3">
+          <div className="flex-1 rounded-md border border-border bg-muted px-3 py-2 text-sm font-mono">3.9</div>
+          <span className="text-xs text-muted-foreground">/ 4.0</span>
+        </div>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">SAT Score</span>
+        <div className="rounded-md border border-border bg-muted px-3 py-2 text-sm font-mono">1480</div>
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Result</span>
+        <div className="rounded-lg bg-green-50 border border-green-200 px-4 py-3 flex items-center gap-3">
+          <div className="h-8 w-8 rounded-full bg-green-400 flex items-center justify-center shrink-0">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 7l4 4 6-7" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <span className="text-sm font-semibold text-green-700">You&apos;re Doing Great!</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ScholarshipPreview() {
+  const scholarships = [
+    { name: "Gates Scholarship", amount: "$40,000", tag: "Essay Required", tagColor: "bg-blue-100 text-blue-700" },
+    { name: "Niche $25k Scholarship", amount: "$25,000", tag: "No Essay", tagColor: "bg-green-100 text-green-700" },
+    { name: "Coca-Cola Scholars", amount: "$20,000", tag: "Essay Required", tagColor: "bg-blue-100 text-blue-700" },
+  ];
+  return (
+    <div className="w-full max-w-sm flex flex-col gap-3">
+      {scholarships.map((s) => (
+        <div key={s.name} className="rounded-lg border border-border bg-card p-4 flex items-center justify-between shadow-sm">
+          <div className="flex flex-col gap-1">
+            <span className="text-sm font-semibold">{s.name}</span>
+            <span className={`inline-flex w-fit rounded-full px-2 py-0.5 text-xs font-medium ${s.tagColor}`}>{s.tag}</span>
+          </div>
+          <span className="text-sm font-bold text-[#4c328a] shrink-0 ml-4">{s.amount}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CollegeSearchPreview() {
+  const colleges = [
+    { name: "Massachusetts Institute of Technology", location: "Cambridge, MA", rank: 1, domain: "mit.edu" },
+    { name: "Harvard University", location: "Cambridge, MA", rank: 2, domain: "harvard.edu" },
+    { name: "Stanford University", location: "Stanford, CA", rank: 3, domain: "stanford.edu" },
+  ];
+  return (
+    <div className="w-full max-w-sm flex flex-col gap-3">
+      <div className="flex items-center gap-2 rounded-lg border border-border bg-muted px-3 py-2.5">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" className="text-muted-foreground shrink-0" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" strokeWidth="2" />
+          <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+        <span className="text-sm text-muted-foreground">Search 500+ colleges...</span>
+      </div>
+      {colleges.map((c) => (
+        <div key={c.name} className="rounded-lg border border-border bg-card p-3 flex items-center gap-3 shadow-sm">
+          <div className="h-10 w-10 rounded-full overflow-hidden border border-border shrink-0">
+            <img src={`https://www.google.com/s2/favicons?domain=${c.domain}&sz=128`} alt={c.name} className="h-full w-full object-cover" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-semibold truncate">{c.name}</p>
+            <p className="text-xs text-muted-foreground">{c.location}</p>
+          </div>
+          <span className="text-xs font-bold text-[#4c328a] shrink-0">#{c.rank}</span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -90,8 +160,6 @@ export default function Home() {
             </Link>
           </div>
         </div>
-
-        {/* Scroll indicator */}
         <a
           href="#content"
           aria-label="Scroll down"
@@ -116,52 +184,62 @@ export default function Home() {
 
       {/* Feature sections */}
       <section id="content" className="mx-auto max-w-6xl px-8 py-24 flex flex-col gap-28">
-        {/* T20 row */}
+
+        {/* Row 1 — T20 chances: text left, visual right */}
         <div className="flex items-center gap-16">
           <div className="flex flex-col gap-3 min-w-0 flex-1">
             <h2 className="text-3xl font-bold tracking-tight">
               Figure out your chances at T20 Schools
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              See your admission chances at these schools based on your stats!
+              See your admission chances at the top 20 universities based on your stats. Know where you stand before you apply.
             </p>
+            <Link href="/colleges/search" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
+              Browse colleges <span aria-hidden="true">→</span>
+            </Link>
           </div>
           <div className="w-[28rem] shrink-0">
             <FloatingLogos />
           </div>
         </div>
 
-        {/* Recommendations row — visual left, text right */}
+        {/* Row 2 — Recommendations: visual left, text right */}
         <div className="flex flex-row-reverse items-center gap-16">
           <div className="flex flex-col gap-3 min-w-0 flex-1">
             <h2 className="text-3xl font-bold tracking-tight">
               See what colleges are recommended to you!
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              See what colleges are given to you based on your current stats.
+              Get a personalized list of colleges that fit your profile. Updated as your stats improve.
             </p>
+            <Link href="/colleges/search" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
+              Find your match <span aria-hidden="true">→</span>
+            </Link>
           </div>
           <div className="w-[28rem] shrink-0">
             <LogoSlideshow />
           </div>
         </div>
 
-        {/* AI questions row — text left, visual right */}
+        {/* Row 3 — AI advice: text left, visual right */}
         <div className="flex items-center gap-16">
           <div className="flex flex-col gap-3 min-w-0 flex-1">
             <h2 className="text-3xl font-bold tracking-tight">
               Ask AI questions about college
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Have questions about the admission process, how to strengthen your application, or what stats you need to get in? Our AI gives you personalized answers based on your profile — from GPA improvement tips to extracurricular recommendations and essay guidance.
+              Have questions about the admission process, how to strengthen your application, or what stats you need to get in? Our AI gives you personalized answers — from GPA improvement tips to extracurricular recommendations and essay guidance.
             </p>
+            <Link href="/ai/advice" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
+              Ask the AI <span aria-hidden="true">→</span>
+            </Link>
           </div>
           <div className="w-[28rem] shrink-0 flex justify-center">
             <AnimatedQuestionMark />
           </div>
         </div>
 
-        {/* Matchup row — visual left, text right */}
+        {/* Row 4 — Matchup: visual left, text right */}
         <div className="flex flex-row-reverse items-center gap-16">
           <div className="flex flex-col gap-3 min-w-0 flex-1">
             <h2 className="text-3xl font-bold tracking-tight">
@@ -170,11 +248,74 @@ export default function Home() {
             <p className="text-base text-muted-foreground leading-relaxed">
               Input any two colleges and compare them side by side — acceptance rates, tuition costs, average stats, campus culture, and outcomes. Find the college that truly fits you best.
             </p>
+            <Link href="/matchup/compare" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
+              Start a matchup <span aria-hidden="true">→</span>
+            </Link>
           </div>
           <div className="w-[28rem] shrink-0">
             <CollegeMatchupPreview />
           </div>
         </div>
+
+        {/* Row 5 — Stats Calculator: text left, visual right */}
+        <div className="flex items-center gap-16">
+          <div className="flex flex-col gap-3 min-w-0 flex-1">
+            <h2 className="text-3xl font-bold tracking-tight">
+              Find out how competitive you really are
+            </h2>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Enter your GPA, SAT or ACT score, and top extracurriculars. Our stats calculator scores your profile and shows the colleges you match best — all in seconds.
+            </p>
+            <Link href="/stats/calculator" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
+              Calculate your stats <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="w-[28rem] shrink-0 flex justify-center">
+            <StatsCalculatorPreview />
+          </div>
+        </div>
+
+        {/* Row 6 — Scholarships: visual left, text right */}
+        <div className="flex flex-row-reverse items-center gap-16">
+          <div className="flex flex-col gap-3 min-w-0 flex-1">
+            <h2 className="text-3xl font-bold tracking-tight">
+              Discover scholarships you can apply for today
+            </h2>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Browse essay and no-essay scholarships worth thousands of dollars. We track deadlines so you never miss an opportunity to fund your education.
+            </p>
+            <div className="mt-2 flex gap-4">
+              <Link href="/scholarships/essay" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
+                Essay scholarships <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/scholarships/no-essay" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
+                No-essay scholarships <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          <div className="w-[28rem] shrink-0 flex justify-center">
+            <ScholarshipPreview />
+          </div>
+        </div>
+
+        {/* Row 7 — College Search: text left, visual right */}
+        <div className="flex items-center gap-16">
+          <div className="flex flex-col gap-3 min-w-0 flex-1">
+            <h2 className="text-3xl font-bold tracking-tight">
+              Search through 500+ colleges at once
+            </h2>
+            <p className="text-base text-muted-foreground leading-relaxed">
+              Filter by state, tuition, GPA, major, SAT, and ACT score. Find every college that fits your criteria and see your chances — all from one place.
+            </p>
+            <Link href="/colleges/search" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
+              Search colleges <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="w-[28rem] shrink-0 flex justify-center">
+            <CollegeSearchPreview />
+          </div>
+        </div>
+
       </section>
 
       <hr className="border-border" />
@@ -214,7 +355,7 @@ export default function Home() {
           Join students already making smarter college decisions with Collegance.
         </p>
         <Link
-          href="/get-started"
+          href="/stats/calculator"
           className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#4c328a] px-8 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           Let&apos;s Start <span aria-hidden="true">→</span>
@@ -229,37 +370,28 @@ export default function Home() {
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Colleges</p>
             <ul className="flex flex-col gap-2">
-              {["Search", "Find My College", "College Matchup", "Quiz"].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-sm text-foreground/70 hover:text-foreground transition-colors">{item}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Match Up</p>
-            <ul className="flex flex-col gap-2">
-              <li>
-                <Link href="#" className="text-sm text-foreground/70 hover:text-foreground transition-colors">Compare Colleges</Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Scholarships</p>
-            <ul className="flex flex-col gap-2">
-              {["Essay", "No Essay"].map((item) => (
-                <li key={item}>
-                  <Link href="#" className="text-sm text-foreground/70 hover:text-foreground transition-colors">{item}</Link>
-                </li>
-              ))}
+              <li><Link href="/colleges/search" className="text-sm text-foreground/70 hover:text-foreground transition-colors">Search</Link></li>
+              <li><Link href="/colleges/my-chances" className="text-sm text-foreground/70 hover:text-foreground transition-colors">My Chances</Link></li>
+              <li><Link href="/matchup/compare" className="text-sm text-foreground/70 hover:text-foreground transition-colors">College Matchup</Link></li>
             </ul>
           </div>
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Stats</p>
             <ul className="flex flex-col gap-2">
-              <li>
-                <Link href="#" className="text-sm text-foreground/70 hover:text-foreground transition-colors">Stats Calculator</Link>
-              </li>
+              <li><Link href="/stats/calculator" className="text-sm text-foreground/70 hover:text-foreground transition-colors">Stats Calculator</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Scholarships</p>
+            <ul className="flex flex-col gap-2">
+              <li><Link href="/scholarships/essay" className="text-sm text-foreground/70 hover:text-foreground transition-colors">Essay</Link></li>
+              <li><Link href="/scholarships/no-essay" className="text-sm text-foreground/70 hover:text-foreground transition-colors">No Essay</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">AI</p>
+            <ul className="flex flex-col gap-2">
+              <li><Link href="/ai/advice" className="text-sm text-foreground/70 hover:text-foreground transition-colors">Ask AI for Advice</Link></li>
             </ul>
           </div>
         </div>
