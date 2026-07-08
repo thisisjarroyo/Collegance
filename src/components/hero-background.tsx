@@ -58,11 +58,13 @@ export function HeroBackground() {
             <div className={`flex flex-col ${isDown ? "escalator-down" : "escalator-up"}`}>
               {doubled.map((college, i) => (
                 <div key={i} className="h-[84px] flex items-center justify-center shrink-0">
-                  <img
-                    src={`https://www.google.com/s2/favicons?domain=${college.domain}&sz=128`}
-                    alt=""
-                    className="h-16 w-16 object-contain mix-blend-screen"
-                  />
+                  <div className="h-16 w-16 rounded-full overflow-hidden shrink-0">
+                    <img
+                      src={`https://www.google.com/s2/favicons?domain=${college.domain}&sz=128`}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 </div>
               ))}
             </div>
