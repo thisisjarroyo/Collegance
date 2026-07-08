@@ -94,7 +94,15 @@ export function Navbar() {
   return (
     <nav className="border-b border-[#3b2570] bg-[#4c328a]">
       <div className="mx-auto flex h-14 max-w-6xl items-center px-6">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-white mr-8">
+        <Link href="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-white mr-8">
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-6 w-6 shrink-0"
+            aria-hidden="true"
+          >
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 11-6-11-6z" />
+          </svg>
           Collegance
         </Link>
         <div className="flex flex-1 items-center gap-2">

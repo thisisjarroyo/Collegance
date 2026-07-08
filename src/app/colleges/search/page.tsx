@@ -244,8 +244,8 @@ export default function CollegeSearchPage() {
   return (
     <div className="mx-auto flex max-w-6xl gap-6 px-4 py-8">
       {/* Sidebar */}
-      <aside className="w-52 shrink-0 self-start sticky top-6">
-        <div className="rounded-lg border border-border bg-muted p-4 flex flex-col gap-5">
+      <aside className="w-44 shrink-0 self-start sticky top-6">
+        <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-4 max-h-[calc(100vh-5rem)] overflow-y-auto">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold">Filters</p>
             {hasFilters && (

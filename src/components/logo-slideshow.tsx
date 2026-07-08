@@ -30,18 +30,18 @@ export function LogoSlideshow() {
   const school = STATE_SCHOOLS[index];
 
   return (
-    <div className="flex items-center justify-center h-32 w-full">
+    <div className="flex items-center justify-center h-52 w-full">
       <div
         key={index}
         title={school.name}
-        className="logo-fade flex h-24 w-24 items-center justify-center rounded-full overflow-hidden border border-black/10 shadow-lg"
+        className="logo-fade flex h-40 w-40 items-center justify-center rounded-full overflow-hidden border border-black/10 shadow-lg"
         style={{ background: school.bg }}
       >
         {!imgFailed ? (
           <img
             src={`https://www.google.com/s2/favicons?domain=${school.domain}&sz=128`}
             alt={school.name}
-            className="h-14 w-14 object-contain"
+            className="h-24 w-24 object-contain"
             onError={() => setImgFailed(true)}
           />
         ) : (

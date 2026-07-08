@@ -24,13 +24,11 @@ export function FloatingLogos() {
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
   const stateRef = useRef<{ x: number; y: number; vx: number; vy: number }[]>([]);
   const rafRef = useRef<number>(0);
-  const ready = useRef(false);
   const [failed, setFailed] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || ready.current) return;
-    ready.current = true;
+    if (!container) return;
 
     const w = container.clientWidth;
     const h = container.clientHeight;
@@ -63,7 +61,7 @@ export function FloatingLogos() {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative h-64 w-full overflow-hidden">
+    <div ref={containerRef} className="relative h-80 w-full overflow-hidden">
       {T20.map((school, i) => (
         <div
           key={school.name}
