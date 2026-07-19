@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { signOut } from "~/app/login/actions";
 import { cn } from "~/lib/utils";
 
 const navItems = [
@@ -90,7 +91,7 @@ function NavDropdown({ label, links }: { label: string; links: { href: string; l
   );
 }
 
-export function Navbar() {
+export function Navbar({ userEmail, isAdmin }: { userEmail?: string | null; isAdmin?: boolean }) {
   return (
     <nav className="border-b border-[#3b2570] bg-[#4c328a]">
       <div className="mx-auto flex h-14 max-w-6xl items-center px-6">
@@ -110,12 +111,39 @@ export function Navbar() {
             <NavDropdown key={item.label} label={item.label} links={item.links} />
           ))}
         </div>
-        <Link
-          href="/login"
-          className="rounded-md bg-black px-4 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-80"
-        >
-          Log in
-        </Link>
+        {userEmail ? (
+          <div className="flex items-center gap-3">
+            <Link
+              href="/dashboard"
+              className="px-4 py-1.5 text-sm font-medium text-white/80 transition-colors hover:text-white"
+            >
+              Dashboard
+            </Link>
+            {isAdmin && (
+              <Link
+                href="/admin"
+                className="px-4 py-1.5 text-sm font-medium text-white/80 transition-colors hover:text-white"
+              >
+                Admin
+              </Link>
+            )}
+            <form action={signOut}>
+              <button
+                type="submit"
+                className="rounded-md bg-black px-4 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-80"
+              >
+                Sign out
+              </button>
+            </form>
+          </div>
+        ) : (
+          <Link
+            href="/login"
+            className="rounded-md bg-black px-4 py-1.5 text-sm font-medium text-white transition-opacity hover:opacity-80"
+          >
+            Log in
+          </Link>
+        )}
       </div>
     </nav>
   );

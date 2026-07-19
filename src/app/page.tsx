@@ -144,16 +144,15 @@ export default function Home() {
         <div className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between gap-16 px-8 py-20">
           <div className="flex flex-col gap-4">
             <h1 className="text-balance text-5xl font-bold tracking-tight text-white">
-              Welcome to Collegance
+              Your College Journey Starts Here
             </h1>
             <p className="max-w-sm text-sm leading-relaxed text-white/55">
-              Created to help students find what their college admission chances
-              are, determined by their stats.
+              Built for high schoolers and transfer students — find your best-fit colleges, understand your admission chances, and make the decision that's right for you.
             </p>
           </div>
           <div className="flex shrink-0 flex-col items-start gap-3">
             <Link
-              href="/get-started"
+              href="/signup"
               className="flex items-center gap-2 rounded-lg bg-white px-7 py-3 text-sm font-semibold text-[#4c328a] transition-opacity hover:opacity-90"
             >
               Get Started <span aria-hidden="true">→</span>
@@ -176,7 +175,7 @@ export default function Home() {
       <section className="mx-auto max-w-2xl px-8 py-16 flex flex-col items-center text-center gap-4">
         <span className="text-5xl" role="img" aria-label="graduation cap">🎓</span>
         <p className="text-base text-muted-foreground leading-relaxed">
-          Our AI analyzes your GPA, test scores, and activities against real admission data to give you accurate odds and personalized college matches.
+          Whether you&apos;re a high schooler applying for the first time or a transfer student looking for your next step — Collegance uses your GPA, test scores, and background to give you accurate odds and personalized college matches.
         </p>
       </section>
 
@@ -192,7 +191,7 @@ export default function Home() {
               Figure out your chances at T20 Schools
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              See your admission chances at the top 20 universities based on your stats. Know where you stand before you apply.
+              See your admission chances at the top 20 universities based on your stats — whether you&apos;re applying fresh out of high school or transferring from another institution.
             </p>
             <Link href="/colleges/search" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
               Browse colleges <span aria-hidden="true">→</span>
@@ -207,10 +206,10 @@ export default function Home() {
         <div className="flex flex-row-reverse items-center gap-16">
           <div className="flex flex-col gap-3 min-w-0 flex-1">
             <h2 className="text-3xl font-bold tracking-tight">
-              See what colleges are recommended to you!
+              Get colleges recommended for your profile
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Get a personalized list of colleges that fit your profile. Updated as your stats improve.
+              Get a personalized list of colleges that fit who you are — high schooler or transfer. Updated as your stats and preferences evolve.
             </p>
             <Link href="/colleges/search" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
               Find your match <span aria-hidden="true">→</span>
@@ -228,7 +227,7 @@ export default function Home() {
               Ask AI questions about college
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Have questions about the admission process, how to strengthen your application, or what stats you need to get in? Our AI gives you personalized answers — from GPA improvement tips to extracurricular recommendations and essay guidance.
+              Questions about first-year admissions, transfer requirements, or how to strengthen your application? Our AI gives personalized answers — covering GPA tips, extracurriculars, transfer credits, essay guidance, and more.
             </p>
             <Link href="/ai/advice" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
               Ask the AI <span aria-hidden="true">→</span>
@@ -264,7 +263,7 @@ export default function Home() {
               Find out how competitive you really are
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Enter your GPA, SAT or ACT score, and top extracurriculars. Our stats calculator scores your profile and shows the colleges you match best — all in seconds.
+              Enter your GPA, SAT or ACT score, and background — high school senior or transfer student. Our stats calculator scores your profile and shows the colleges you match best, all in seconds.
             </p>
             <Link href="/stats/calculator" className="mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
               Calculate your stats <span aria-hidden="true">→</span>
@@ -282,7 +281,7 @@ export default function Home() {
               Discover scholarships you can apply for today
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Browse essay and no-essay scholarships worth thousands of dollars. We track deadlines so you never miss an opportunity to fund your education.
+              Browse essay and no-essay scholarships open to high school seniors and transfer students alike. We track deadlines so you never miss a chance to fund your education.
             </p>
             <div className="mt-2 flex gap-4">
               <Link href="/scholarships/essay" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#4c328a] hover:underline">
@@ -323,24 +322,24 @@ export default function Home() {
       {/* Why Collegance */}
       <section className="mx-auto max-w-5xl px-8 py-16">
         <h2 className="text-xl font-bold tracking-tight">Why Collegance?</h2>
-        <p className="mt-1 mb-10 text-sm text-muted-foreground">Here&apos;s why:</p>
+        <p className="mt-1 mb-10 text-sm text-muted-foreground">Built for both high schoolers and transfer students.</p>
         <div className="flex flex-col gap-4">
           <div className="rounded-lg border border-border p-6">
-            <h3 className="mb-2 text-sm font-semibold">Best Fit Colleges</h3>
+            <h3 className="mb-2 text-sm font-semibold">Built for Your Path</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Collegance analyzes your GPA, test scores, and extracurriculars to surface colleges where your profile is a strong match.
+              Whether you&apos;re a high school senior or a transfer student, Collegance analyzes your unique profile — GPA, test scores, extracurriculars, and transfer history — to surface colleges where you&apos;re a strong match.
             </p>
           </div>
           <div className="rounded-lg border border-border p-6">
-            <h3 className="mb-2 text-sm font-semibold">Compare Colleges</h3>
+            <h3 className="mb-2 text-sm font-semibold">Compare What Matters</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Side-by-side breakdowns of acceptance rates, aid packages, campus culture, and outcomes — so you can weigh what actually matters.
+              Side-by-side breakdowns of acceptance rates, transfer rates, aid packages, campus culture, and outcomes — so you can weigh what actually matters for your next step.
             </p>
           </div>
           <div className="rounded-lg border border-border p-6">
-            <h3 className="mb-2 text-sm font-semibold">Stand Out</h3>
+            <h3 className="mb-2 text-sm font-semibold">Stand Out and Get In</h3>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Get targeted advice on how to strengthen your application and differentiate yourself to the colleges you have your eye on.
+              Get targeted advice on how to strengthen your application — whether it&apos;s your first college application or a transfer app — and differentiate yourself to the schools you have your eye on.
             </p>
           </div>
         </div>
@@ -350,12 +349,12 @@ export default function Home() {
 
       {/* CTA */}
       <section className="mx-auto max-w-5xl px-8 py-20 flex flex-col items-center text-center gap-4">
-        <h2 className="text-3xl font-bold tracking-tight">Start today!</h2>
+        <h2 className="text-3xl font-bold tracking-tight">Start your journey today</h2>
         <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
-          Join students already making smarter college decisions with Collegance.
+          Join high schoolers and transfer students already making smarter college decisions with Collegance.
         </p>
         <Link
-          href="/stats/calculator"
+          href="/signup"
           className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[#4c328a] px-8 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
         >
           Let&apos;s Start <span aria-hidden="true">→</span>
