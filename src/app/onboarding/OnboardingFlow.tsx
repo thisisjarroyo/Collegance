@@ -23,8 +23,7 @@ interface InitialData {
   extracurriculars?: { name: string; tier: 1 | 2 | 3 }[];
 }
 
-let _activityCounter = 0;
-function nextId() { return String(++_activityCounter); }
+function nextId() { return crypto.randomUUID(); }
 
 const TIERS = [
   {
@@ -88,7 +87,7 @@ export function OnboardingFlow({ initialData }: { initialData?: InitialData }) {
   const [isPending, startTransition] = useTransition();
 
   const totalSteps = studentType === "community_college" ? 2 : 3;
-  const currentStepNum = step === 0 ? 1 : step === 1 ? 2 : totalSteps;
+  const currentStepNum = step === 1 ? 2 : totalSteps;
 
   function selectStudentType(type: StudentType) {
     setStudentType(type);

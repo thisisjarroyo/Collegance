@@ -70,11 +70,10 @@ export default async function DashboardPage() {
     redirect("/login");
   }
 
-  // Upsert profile on first visit so the row exists for future updates
   const { data: profile, error: profileError } = await supabase
     .from("user_profiles")
-    .upsert({ id: user.id }, { onConflict: "id" })
     .select("display_name, onboarding_completed, student_type, college_goal, gpa, sat_score, act_score, extracurriculars")
+    .eq("id", user.id)
     .single();
 
   if (profileError) throw new Error(profileError.message);
@@ -100,14 +99,14 @@ export default async function DashboardPage() {
       ? "Community College"
       : null;
 
-  const testScoreLabel = profile?.sat_score
+  const testScoreLabel = profile?.sat_score != null
     ? `SAT ${profile.sat_score}`
-    : profile?.act_score
+    : profile?.act_score != null
     ? `ACT ${profile.act_score}`
     : "Not provided";
 
   const activities = (profile?.extracurriculars as { name: string; tier: number }[] | null) ?? [];
-  const isProfileComplete = profile?.gpa != null;
+  const isProfileComplete = profile?.onboarding_completed ?? false;
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-12">
